@@ -1,14 +1,15 @@
 [package]
 name = "fluidx"
 description = "Steady incompressible flow in nonlinear pipe networks"
-version.workspace = true
-edition.workspace = true
-rust-version.workspace = true
-license.workspace = true
+version = "0.1.1"
+edition = "2021"
+resolver = "3"
+rust-version = "1.87"
+license = "MIT"
 readme = "README.md"
-repository.workspace = true
+repository = "https://github.com/cmccomb/fluidx"
 documentation = "https://docs.rs/fluidx"
 
 [dependencies]
 circuitx = "0.1.1"
-thiserror.workspace = true
+thiserror = "2"

@@ -57,10 +57,10 @@ The engx motor-driven pump example sends the solved discharge pressure back to t
 ## Reference
 
 - [API documentation](https://docs.rs/fluidx)
-- [Source](https://github.com/cmccomb/engx/tree/main/crates/fluidx)
-- [engx workspace](https://github.com/cmccomb/engx)
+- [Source](https://github.com/cmccomb/fluidx)
+- [engx umbrella](https://github.com/cmccomb/engx)
 - [Darcy–Weisbach and pipe-network modeling](https://github.com/USEPA/EPANET2.2/blob/master/User_Manual/docs/3_network_model.rst)
 
 ## License
 
-[MIT](https://github.com/cmccomb/engx/blob/main/crates/fluidx/LICENSE)
+[MIT](./LICENSE)
