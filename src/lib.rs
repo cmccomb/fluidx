@@ -106,6 +106,16 @@ impl PipeNetwork {
         Self::default()
     }
 
+    /// Returns the number of junctions in the network, even before evaluation.
+    pub fn junction_count(&self) -> usize {
+        self.junctions.len()
+    }
+
+    /// Returns the number of pipes in the network, even before evaluation.
+    pub fn pipe_count(&self) -> usize {
+        self.pipes.len()
+    }
+
     pub fn add_junction(&mut self) -> JunctionId {
         let id = JunctionId(self.junctions.len());
         self.junctions.push(Junction::default());
