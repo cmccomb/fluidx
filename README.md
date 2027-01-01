@@ -50,6 +50,10 @@ fn main() -> Result<(), fluidx::FluidError> {
 Use Pa, m³/s, and metres. Density and gravity are uniform and default to
 1,000 kg/m³ and 9.80665 m/s². The Darcy friction factor is fixed for each link.
 
+## Cookbook
+
+[Flow split between parallel pipes](COOKBOOK.md) with a runnable example and reference results.
+
 ## Examples
 
 The engx motor-driven pump example sends the solved discharge pressure back to the shaft torque balance. [Example source](https://github.com/cmccomb/engx/blob/main/examples/motor_driven_pump.rs)
