@@ -49,6 +49,27 @@ fn series_pipes_with_withdrawal_conserve_flow() -> Result<(), FluidError> {
 }
 
 #[test]
+fn parallel_linear_pipes_split_flow_by_resistance() -> Result<(), FluidError> {
+    let mut network = PipeNetwork::new();
+    let inlet = network.add_junction();
+    let outlet = network.add_junction();
+    network.set_pressure(inlet, Some(1_000.0))?;
+    network.set_pressure(outlet, Some(0.0))?;
+    let first = network.add_pipe(inlet, outlet, 1e7)?;
+    let second = network.add_pipe(inlet, outlet, 2e7)?;
+
+    network.evaluate()?;
+    let first_flow = network.pipe_result(first).unwrap().flow;
+    let second_flow = network.pipe_result(second).unwrap().flow;
+    near(first_flow, 1e-4);
+    near(second_flow, 5e-5);
+    let total = first_flow + second_flow;
+    near(network.reservoir_flow(inlet).unwrap(), total);
+    near(network.reservoir_flow(outlet).unwrap(), -total);
+    Ok(())
+}
+
+#[test]
 fn laminar_flow_obeys_diameter_to_the_fourth_scaling() -> Result<(), FluidError> {
     let a = laminar_pipe_resistance(0.001, 2.0, 0.01)?;
     let b = laminar_pipe_resistance(0.001, 2.0, 0.02)?;
