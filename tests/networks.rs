@@ -8,6 +8,20 @@ fn near(actual: f64, expected: f64) {
 }
 
 #[test]
+fn network_counts_are_available_before_evaluation() -> Result<(), FluidError> {
+    let mut network = PipeNetwork::new();
+    assert_eq!(network.junction_count(), 0);
+    assert_eq!(network.pipe_count(), 0);
+
+    let inlet = network.add_junction();
+    let outlet = network.add_junction();
+    network.add_pipe(inlet, outlet, 1.0)?;
+    assert_eq!(network.junction_count(), 2);
+    assert_eq!(network.pipe_count(), 1);
+    Ok(())
+}
+
+#[test]
 fn series_pipes_with_withdrawal_conserve_flow() -> Result<(), FluidError> {
     let mut network = PipeNetwork::new();
     let inlet = network.add_junction();
