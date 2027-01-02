@@ -70,6 +70,34 @@ fn parallel_linear_pipes_split_flow_by_resistance() -> Result<(), FluidError> {
 }
 
 #[test]
+fn parallel_quadratic_pipes_split_flow_by_inverse_square_root() -> Result<(), FluidError> {
+    let mut network = PipeNetwork::new();
+    let inlet = network.add_junction();
+    let outlet = network.add_junction();
+    let pressure_drop = 1_000.0;
+    network.set_pressure(inlet, Some(pressure_drop))?;
+    network.set_pressure(outlet, Some(0.0))?;
+    let loss = |quadratic| PipeLoss {
+        linear: 0.0,
+        quadratic,
+    };
+    let k = 1e11;
+    let first = network.add_loss_pipe(inlet, outlet, loss(k))?;
+    let second = network.add_loss_pipe(inlet, outlet, loss(4.0 * k))?;
+
+    network.evaluate()?;
+    let first_flow = network.pipe_result(first).unwrap().flow;
+    let second_flow = network.pipe_result(second).unwrap().flow;
+    let expected = (pressure_drop / k).sqrt();
+    near(first_flow, expected);
+    near(second_flow, expected / 2.0);
+    let total = first_flow + second_flow;
+    near(network.reservoir_flow(inlet).unwrap(), total);
+    near(network.reservoir_flow(outlet).unwrap(), -total);
+    Ok(())
+}
+
+#[test]
 fn laminar_flow_obeys_diameter_to_the_fourth_scaling() -> Result<(), FluidError> {
     let a = laminar_pipe_resistance(0.001, 2.0, 0.01)?;
     let b = laminar_pipe_resistance(0.001, 2.0, 0.02)?;
